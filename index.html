@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Anushka</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #ffeff5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Cat Background Pattern */
+        .cat-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            padding: 20px;
+            justify-content: space-around;
+        }
+
+        .cat {
+            font-size: 40px;
+            user-select: none;
+        }
+
+        /* Main Container */
+        #container {
+            position: absolute;
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 4px solid #ffb6c1;
+            transition: transform 0.1s ease-out;
+            min-width: 300px;
+        }
+
+        h1 { color: #ff69b4; margin-bottom: 20px; }
+        p { font-size: 20px; color: #555; }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 10px;
+        }
+
+        #enter-btn { background: #90ee90; color: white; }
+        #enter-btn:hover { background: #77dd77; }
+
+        #yes-btn { background: #87cefa; color: white; }
+        #no-btn { background: #ffcccb; color: white; position: relative; }
+
+        .hidden { display: none !important; }
+
+    </style>
+</head>
+<body>
+
+    <div class="cat-bg" id="cat-bg"></div>
+
+    <div id="container">
+        <div id="start-screen">
+            <h1>Hi Anushka</h1>
+            <button id="enter-btn">ENTER</button>
+        </div>
+
+        <div id="final-screen" class="hidden">
+            <h1>Will you play Roblox with me forever, Anushka? 🎮</h1>
+            <button id="yes-btn">YES</button>
+            <button id="no-btn">NO</button>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const startScreen = document.getElementById('start-screen');
+        const finalScreen = document.getElementById('final-screen');
+        const enterBtn = document.getElementById('enter-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const bg = document.getElementById('cat-bg');
+
+        // Create Cat Background
+        const catEmojis = ['🐱', '🐈', '🐾', '😺', '😻'];
+        for (let i = 0; i < 50; i++) {
+            const span = document.createElement('span');
+            span.className = 'cat';
+            span.innerText = catEmojis[Math.floor(Math.random() * catEmojis.length)];
+            bg.appendChild(span);
+        }
+
+        // Bouncing Animation
+        enterBtn.addEventListener('click', () => {
+            let count = 0;
+            let posX = window.innerWidth / 2 - 150;
+            let posY = window.innerHeight / 2 - 100;
+            let vx = 15;
+            let vy = 15;
+
+            const move = setInterval(() => {
+                posX += vx;
+                posY += vy;
+
+                if (posX + container.offsetWidth > window.innerWidth || posX < 0) {
+                    vx *= -1;
+                    count++;
+                }
+                if (posY + container.offsetHeight > window.innerHeight || posY < 0) {
+                    vy *= -1;
+                    count++;
+                }
+
+                container.style.left = posX + 'px';
+                container.style.top = posY + 'px';
+                container.style.position = 'fixed';
+                container.style.margin = '0';
+
+                if (count >= 10) { // Bounces about 3-4 times per axis
+                    clearInterval(move);
+                    showFinal();
+                }
+            }, 20);
+        });
+
+        function showFinal() {
+            startScreen.classList.add('hidden');
+            finalScreen.classList.remove('hidden');
+            container.style.position = 'static';
+            container.style.margin = 'auto';
+        }
+
+        // The "No" button escapes
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        yesBtn.addEventListener('click', () => {
+            alert("Yay! See you in Roblox! 💖");
+        });
+    </script>
+</body>
+</html>
